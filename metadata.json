@@ -1,0 +1,8 @@
+{
+  "name": "ZAVAYAA — Artificial Jewellery",
+  "description": "Elegance in Every Detail. Discover beautiful artificial jewellery in Pakistan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
