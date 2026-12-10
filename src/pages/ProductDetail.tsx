@@ -7,12 +7,16 @@ interface ProductDetailProps {
   product: Product;
   onAddToCart: (product: Product, qty: number) => void;
   setCurrentPage: (page: string) => void;
+  onBack?: () => void;
+  backLabel?: string;
 }
 
 export const ProductDetail: React.FC<ProductDetailProps> = ({
   product,
   onAddToCart,
   setCurrentPage,
+  onBack,
+  backLabel = 'Back',
 }) => {
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
@@ -29,19 +33,47 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
   )}`;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-[#1A1816]">
+    <div className="max-w-[1540px] mx-auto px-3 sm:px-5 lg:px-6 py-6 sm:py-12 space-y-6 sm:space-y-10 text-[#1A1816]">
       
       {/* Back button on the LEFT */}
-      <div className="flex justify-start">
+      <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
         <button
-          onClick={() => setCurrentPage('shop')}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-white border border-[#C5A46D] text-[#B8924A] text-xs font-semibold rounded-full hover:bg-[#C5A46D] hover:text-white transition-colors shadow-sm cursor-pointer"
+          onClick={() => (onBack ? onBack() : setCurrentPage('shop'))}
+          className="inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-2 sm:py-2.5 bg-white border border-[#C5A46D] text-[#B8924A] text-xs font-semibold rounded-full hover:bg-[#C5A46D] hover:text-white transition-colors shadow-sm cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4" /> Back to Catalogue
+          <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> {backLabel}
         </button>
+
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#6B645C]">
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              setCurrentPage('home');
+            }}
+            className="hover:text-[#B8924A]"
+          >
+            Home
+          </a>
+          <span>/</span>
+          <a
+            href="/jewellery"
+            onClick={(e) => {
+              e.preventDefault();
+              setCurrentPage('jewellery');
+            }}
+            className="hover:text-[#B8924A]"
+          >
+            Jewellery
+          </a>
+          <span>/</span>
+          <span className="capitalize text-[#1A1816] font-semibold">
+            {product.name}
+          </span>
+        </nav>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-12 items-start">
         
         {/* Pure Edge-to-Edge Square Image Showcase */}
         <div className="space-y-3">
@@ -54,11 +86,11 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
               framed={true}
               maxTilt={10}
               floatAmplitude={6}
-              className="w-full h-full rounded-3xl bg-white overflow-hidden shadow-md border border-[#C5A46D]/30"
+              className="w-full h-full rounded-2xl sm:rounded-3xl bg-white overflow-hidden shadow-md border border-[#C5A46D]/30"
               imgClassName="w-full h-full object-cover"
             />
             {product.discount && (
-              <span className="absolute top-4 left-4 bg-[#1A1816] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md z-20">
+              <span className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-[#1A1816] text-white text-[11px] sm:text-xs font-bold px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full shadow-md z-20">
                 {product.discount}% OFF
               </span>
             )}
@@ -68,7 +100,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
               <button
                 type="button"
                 onClick={() => setShowWorn(false)}
-                className={`w-16 h-16 rounded-xl overflow-hidden border-2 transition-all cursor-pointer bg-white ${
+                className={`w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border-2 transition-all cursor-pointer bg-white ${
                   !showWorn ? 'border-[#C5A46D] shadow-sm' : 'border-gray-200 opacity-70 hover:opacity-100'
                 }`}
                 aria-label="Product View"
@@ -78,7 +110,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
               <button
                 type="button"
                 onClick={() => setShowWorn(true)}
-                className={`w-16 h-16 rounded-xl overflow-hidden border-2 transition-all cursor-pointer bg-white ${
+                className={`w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border-2 transition-all cursor-pointer bg-white ${
                   showWorn ? 'border-[#C5A46D] shadow-sm' : 'border-gray-200 opacity-70 hover:opacity-100'
                 }`}
                 aria-label="Worn View"
@@ -90,16 +122,16 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
         </div>
 
         {/* Product Info */}
-        <div className="space-y-6 bg-[#FAF8F3] p-8 sm:p-10 rounded-3xl border border-[#C5A46D]/25 shadow-sm">
-          <div className="space-y-2">
-            <span className="text-xs uppercase tracking-widest text-[#B8924A] font-semibold">
+        <div className="space-y-5 sm:space-y-6 bg-[#FAF8F3] p-5 sm:p-10 rounded-2xl sm:rounded-3xl border border-[#C5A46D]/25 shadow-sm">
+          <div className="space-y-1.5 sm:space-y-2">
+            <span className="text-[11px] sm:text-xs uppercase tracking-widest text-[#B8924A] font-semibold">
               For {product.gender} · {product.subcategory}
             </span>
-            <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#1A1816]">
+            <h1 className="font-serif text-2xl sm:text-4xl font-bold text-[#1A1816]">
               {product.name}
             </h1>
-            <div className="flex items-baseline gap-3 pt-2">
-              <span className="font-serif text-2xl sm:text-3xl font-bold text-[#1A1816] tabular-nums">
+            <div className="flex items-baseline gap-3 pt-1.5 sm:pt-2">
+              <span className="font-serif text-xl sm:text-3xl font-bold text-[#1A1816] tabular-nums">
                 Rs. {product.price.toLocaleString()}
               </span>
               {product.originalPrice && (

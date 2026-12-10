@@ -57,33 +57,33 @@ export const Cart: React.FC<CartProps> = ({
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-[#1A1816]">
+    <div className="max-w-[1540px] mx-auto px-3 sm:px-5 lg:px-6 py-6 sm:py-12 space-y-6 sm:space-y-10 text-[#1A1816]">
       
       {/* Back button on the LEFT */}
       <div className="flex justify-start">
         <button
           onClick={() => setCurrentPage('shop')}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-white border border-[#C5A46D] text-[#B8924A] text-xs font-semibold rounded-full hover:bg-[#C5A46D] hover:text-white transition-colors shadow-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-2 sm:py-2.5 bg-white border border-[#C5A46D] text-[#B8924A] text-xs font-semibold rounded-full hover:bg-[#C5A46D] hover:text-white transition-colors shadow-sm cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4" /> Back to Catalogue
+          <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> Back to Catalogue
         </button>
       </div>
 
       <div>
-        <span className="text-xs uppercase tracking-[0.25em] text-[#B8924A] font-bold">Shopping Cart</span>
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#1A1816] mt-1">
+        <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] text-[#B8924A] font-bold">Shopping Cart</span>
+        <h1 className="font-serif text-2xl sm:text-4xl font-bold text-[#1A1816] mt-1">
           Your Cart ({cart.reduce((sum, item) => sum + item.quantity, 0)} items)
         </h1>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-10">
         
         {/* Cart Items List */}
-        <div className="lg:col-span-2 space-y-4">
+        <div className="lg:col-span-2 space-y-3 sm:space-y-4">
           {cart.map((item) => (
             <div
               key={item.product.id}
-              className="bg-[#FAF8F3] p-4 sm:p-6 rounded-2xl border border-[#C5A46D]/25 shadow-sm flex flex-col sm:flex-row items-center gap-6"
+              className="bg-[#FAF8F3] p-3.5 sm:p-6 rounded-2xl border border-[#C5A46D]/25 shadow-sm flex flex-wrap sm:flex-nowrap items-center gap-3.5 sm:gap-6"
             >
               <FloatingImage
                 src={item.product.image}
@@ -91,48 +91,48 @@ export const Cart: React.FC<CartProps> = ({
                 framed={true}
                 floatAmplitude={4}
                 maxTilt={8}
-                className="w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-xl bg-white overflow-hidden border border-[#C5A46D]/30"
+                className="w-20 h-20 sm:w-28 sm:h-28 shrink-0 rounded-xl bg-white overflow-hidden border border-[#C5A46D]/30"
                 imgClassName="w-full h-full object-cover"
               />
 
-              <div className="flex-grow space-y-2 text-center sm:text-left">
-                <span className="text-[10px] uppercase tracking-wider text-[#B8924A] font-semibold">
+              <div className="flex-grow min-w-0 space-y-1 sm:space-y-2 text-left">
+                <span className="text-[10px] uppercase tracking-wider text-[#B8924A] font-semibold block">
                   For {item.product.gender} · {item.product.subcategory}
                 </span>
-                <h3 className="font-serif text-base font-bold text-[#1A1816]">
+                <h3 className="font-serif text-sm sm:text-base font-bold text-[#1A1816] line-clamp-1">
                   {item.product.name}
                 </h3>
-                <div className="font-serif font-bold text-base text-[#1A1816] tabular-nums">
+                <div className="font-serif font-bold text-sm sm:text-base text-[#1A1816] tabular-nums">
                   Rs. {item.product.price.toLocaleString()}
                 </div>
               </div>
 
               {/* Quantity Stepper */}
-              <div className="flex items-center gap-3">
+              <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-3 w-full sm:w-auto pt-1 sm:pt-0 border-t border-gray-200/70 sm:border-none">
                 <div className="flex items-center border border-[#C5A46D]/40 rounded-xl overflow-hidden bg-white">
                   <button
                     onClick={() => onUpdateQuantity(item.product.id, -1)}
                     className="p-2 hover:bg-[#C5A46D] hover:text-white text-[#1A1816] transition-colors cursor-pointer"
                   >
-                    <Minus className="w-4 h-4" />
+                    <Minus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </button>
-                  <span className="px-4 py-1 text-sm font-bold text-[#1A1816] tabular-nums">
+                  <span className="px-3.5 sm:px-4 py-1 text-xs sm:text-sm font-bold text-[#1A1816] tabular-nums">
                     {item.quantity}
                   </span>
                   <button
                     onClick={() => onUpdateQuantity(item.product.id, 1)}
                     className="p-2 hover:bg-[#C5A46D] hover:text-white text-[#1A1816] transition-colors cursor-pointer"
                   >
-                    <Plus className="w-4 h-4" />
+                    <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </button>
                 </div>
 
                 <button
                   onClick={() => onRemoveItem(item.product.id)}
-                  className="p-2.5 text-[#5C564E] hover:text-red-600 hover:bg-red-50 rounded-xl transition-colors cursor-pointer"
+                  className="p-2 sm:p-2.5 text-[#5C564E] hover:text-red-600 hover:bg-red-50 rounded-xl transition-colors cursor-pointer"
                   title="Remove item"
                 >
-                  <Trash2 className="w-5 h-5" />
+                  <Trash2 className="w-4 h-4 sm:w-5 sm:h-5" />
                 </button>
               </div>
             </div>
@@ -140,7 +140,7 @@ export const Cart: React.FC<CartProps> = ({
         </div>
 
         {/* Order Summary & Actions */}
-        <div className="bg-[#FAF8F3] p-6 sm:p-8 rounded-3xl border border-[#C5A46D]/25 shadow-sm space-y-6 h-fit">
+        <div className="bg-[#FAF8F3] p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-[#C5A46D]/25 shadow-sm space-y-5 sm:space-y-6 h-fit">
           <h3 className="font-serif text-xl font-bold text-[#1A1816] border-b border-gray-200 pb-4">
             Order Summary
           </h3>

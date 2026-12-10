@@ -91,7 +91,7 @@ export const Checkout: React.FC<CheckoutProps> = ({
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-[#1A1816]">
+    <div className="max-w-[1540px] mx-auto px-3 sm:px-5 lg:px-6 py-12 space-y-10 text-[#1A1816]">
       
       {/* Back button on the LEFT */}
       <div className="flex justify-start">

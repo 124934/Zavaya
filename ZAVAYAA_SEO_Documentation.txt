@@ -1,0 +1,414 @@
+================================================================================
+ZAVAYAA — COMPLETE SEO AUDIT, STRATEGY & IMPLEMENTATION DOCUMENTATION
+(University Project Submission Report)
+================================================================================
+Brand Name      : ZAVAYAA
+Category        : Artificial Jewellery & Fashion Accessories (Pakistan)
+Finalized URL   : https://ais-pre-c33x7b2hk6cjsb25djbxuc-163381608157.asia-east1.run.app
+Report Date     : December 10, 2026
+Prepared Scope  : Existing Website Optimization (Zero Content/Design Disruption)
+
+--------------------------------------------------------------------------------
+1. INTRODUCTION TO ZAVAYAA
+--------------------------------------------------------------------------------
+ZAVAYAA is an online artificial jewellery and fashion accessories storefront
+serving customers across Pakistan with Cash on Delivery (COD) and direct WhatsApp
+customer assistance (+92 315 6658726). The catalog comprises 94 curated items
+priced transparently between Rs. 1,050 and Rs. 3,850 across nine collections:
+  - For Women (54 items): Earrings (11), Necklaces (13), Rings (10),
+    Bracelets (10), and Fashion Glasses (10).
+  - For Men (40 items): Chains (10), Rings (10), Bracelets (10), and Glasses (10).
+Supporting editorial pages include the Home showcase, Collections hub, Shop All
+filterable catalog, Style & Care Blog (Zavayaa Journal), About Us, and Contact Us.
+
+--------------------------------------------------------------------------------
+2. WEBSITE SEO OVERVIEW
+--------------------------------------------------------------------------------
+Before optimization, the React/Vite single-page application relied on internal
+React state without URL path updates, had a single static <title> and meta
+description shared across every view, lacked a canonical tag, lacked robots.txt
+and sitemap.xml, and did not expose dynamic Product, BreadcrumbList, or
+CollectionPage Schema.org markup.
+
+The SEO upgrade addressed all technical, structural, and metadata layers while
+strictly preserving the original design, typography (Lato & Arial), brand copy,
+pricing, product photos, and 3D floating presentation.
+
+--------------------------------------------------------------------------------
+3. TECHNICAL SEO IMPLEMENTATION
+--------------------------------------------------------------------------------
+Implemented Technical Components:
+  a) SEO-Friendly URL Structure & History Routing (`src/utils/seo.ts`, `src/App.tsx`):
+     Clean, lowercase, hyphenated URLs mapped via the browser History API:
+       - /                               (Home)
+       - /jewellery                      (Collections Overview)
+       - /jewellery/women                (Women's Jewellery & Glasses)
+       - /jewellery/women/earrings       (and necklaces, rings, bracelets, glasses)
+       - /jewellery/men                  (Men's Accessories & Glasses)
+       - /jewellery/men/chains           (and rings, bracelets, glasses)
+       - /shop                           (Full Filterable Catalogue & /shop?q=...)
+       - /blog                           (Style & Care Journal)
+       - /about-us                       (Brand Story)
+       - /contact-us                     (Customer Support)
+       - /product/<product-id>           (94 individual product detail URLs)
+  b) XML Sitemap (`public/sitemap.xml`): 111 canonical indexable HTTPS URLs.
+  c) Robots.txt (`public/robots.txt`): Allows public store routes and static
+     assets (/assets/, /src/assets/), disallows utility flows (/cart, /checkout,
+     /api/), and declares the absolute Sitemap URL.
+  d) HTTPS Security: Enforced via Cloud Run HTTPS origin.
+  e) 404 Error Handling: Unknown routes render a dedicated HTTP-style Error 404
+     view (`not-found`) with `<meta name="robots" content="noindex, follow">` and
+     clear navigation links back to `/` and `/shop`.
+  f) Core Web Vitals & Speed Optimization: Hero primary asset preload in
+     `index.html`, `loading="eager"` + `fetchPriority="high"` on first slide,
+     and `loading="lazy"` + `decoding="async"` on below-the-fold catalog cards.
+  g) Image Asset Integrity Verification: Automated check confirmed 0 broken
+     product or hero image links across all 94 catalog items and 4 hero cutouts.
+
+--------------------------------------------------------------------------------
+4. CANONICAL URL IMPLEMENTATION
+--------------------------------------------------------------------------------
+- Domain Used: https://ais-pre-c33x7b2hk6cjsb25djbxuc-163381608157.asia-east1.run.app
+- Every indexable page resolves a single self-referencing absolute HTTPS
+  <link rel="canonical"> tag via `upsertCanonical()` (replacing duplicates if any).
+- Pages do NOT canonicalize to the homepage; each category (`/jewellery/women`),
+  subcategory (`/jewellery/women/earrings`), utility page, and product page
+  (`/product/w-earring-1`) declares its own canonical path matching `sitemap.xml`.
+- Duplicate-risk and transactional utility states (`/cart`, `/checkout`, and
+  404 fallback states) carry `noindex` meta robots directives and are omitted from
+  `sitemap.xml`.
+- Search query parameter pages (`/shop?q=...`) canonicalize cleanly to `/shop`
+  to prevent parameterized duplicate index bloat.
+
+--------------------------------------------------------------------------------
+5. ON-PAGE SEO IMPLEMENTATION
+--------------------------------------------------------------------------------
+- Dynamic Meta Titles (49–65 chars) and Unique Meta Descriptions (125–158 chars)
+  configured per route in `src/utils/seo.ts`.
+- Heading Hierarchy:
+  - Added semantic screen-reader `<h1>` on `Home.tsx` above `<h2>` product carousels.
+  - Corrected skipped heading levels (`h4 -> h3` on Home features, `h4 -> h2` on
+    Shop All sidebar filters and Footer headings) without changing visual CSS.
+- Crawlability & Internal Anchor Links:
+  - Upgraded `Navbar.tsx`, `Footer.tsx`, and `ProductCard.tsx` title links to
+    semantic `<a href="...">` anchors with `preventDefault` SPA navigation so
+    crawlers discover every category and product URL cleanly.
+- Image ALT Optimization:
+  - `ProductCard.tsx` generates descriptive product ALTs including product name,
+    target gender, subcategory, and brand (`<Product> — Women's earrings by ZAVAYAA`).
+- Open Graph & Twitter Cards: Configured statically in `index.html` and updated
+  dynamically per route in `src/utils/seo.ts`.
+
+--------------------------------------------------------------------------------
+6. OFF-PAGE SEO STRATEGY (PLANNED / RECOMMENDED — NOT YET EXECUTED)
+--------------------------------------------------------------------------------
+Status Note: All items below are planned strategic recommendations. No fake
+backlinks or automated directory spam were generated.
+  1. High-Quality Backlink Acquisition: Partner with Pakistani fashion, modest
+     wear, and lifestyle bloggers for editorial gift guides linking to `/jewellery`.
+  2. Guest Posting: Contribute jewelry care and eyewear styling tutorials to
+     local university fashion magazines and Pakistani style portals.
+  3. Social Media Optimization (SMO): Cross-link Instagram (`@zavayaa.pk`) bio,
+     Reels, and WhatsApp Business catalog directly to category URLs.
+  4. Brand Mentions & Digital PR: Collaborate with local micro-influencers for Eid,
+     wedding season, and university farewell styling lookbooks.
+  5. Business Listings & Directories: Register verified profiles on Google Business
+     Profile (service-area e-commerce), Instagram Shop, Facebook Page, and reputable
+     Pakistani boutique directories.
+  6. Competitor Backlink Analysis (Pending): Audit referring domains of established
+     Pakistani fashion accessory retailers using Semrush/Ahrefs to identify safe
+     editorial outreach targets.
+
+--------------------------------------------------------------------------------
+7. COMPLETE KEYWORD RESEARCH — 70 UNIQUE KEYWORDS
+--------------------------------------------------------------------------------
+Key: [Intent: I = Informational, C = Commercial, T = Transactional] | [Class: P = Primary, S = Secondary]
+
+No. | Keyword | Category | Intent | Class | Target Page | Selection Reason
+1 | artificial jewellery pakistan | Brand & Store | C | P | / | Core national commercial query matching brand offering
+2 | artificial jewellery online shopping pakistan | Brand & Store | T | P | /shop | High-intent shopping query for nationwide COD buyers
+3 | zavayaa artificial jewellery | Brand & Store | C | P | / | Branded navigation query for returning customers
+4 | fashion jewellery online pakistan | Brand & Store | C | S | /jewellery | Broad discovery term covering earrings, rings, chains
+5 | affordable artificial jewellery pakistan | Brand & Store | T | P | /shop | Matches ZAVAYAA price positioning Rs. 1,050–3,850
+6 | artificial jewellery cash on delivery pakistan | Brand & Store | T | S | /shop | Directly aligns with site COD payment feature
+7 | artificial jewellery under 2000 in pakistan | Brand & Store | T | S | /shop | Targets budget-conscious shoppers within catalog range
+8 | imitation jewellery store pakistan | Brand & Store | C | S | /about-us | Captures alternate search phrasing in South Asia
+9 | everyday wear artificial jewellery | Brand & Store | C | S | / | Matches Affordable Daily Wear homepage collection
+10 | online jewellery gift store pakistan | Brand & Store | T | S | /shop | Targets birthday, anniversary, and Eid gifting shoppers
+11 | women artificial jewellery pakistan | Women's Jewellery | C | P | /jewellery/women | Primary category hub term for women's items
+12 | stylish earrings for girls in pakistan | Women's Jewellery | C | P | /jewellery/women/earrings | High-volume youth demographic query for studs & drops
+13 | velvet black bow stud earrings | Women's Jewellery | T | S | /product/w-earring-1 | Exact match for signature bestseller stud product
+14 | pearl drop hoop earrings online | Women's Jewellery | T | S | /jewellery/women/earrings | Matches Pearl Blossom Drop Hoops and pearl line
+15 | crystal square drop earrings | Women's Jewellery | T | S | /jewellery/women/earrings | Matches floral & crystal square drop catalog items
+16 | lightweight stud earrings for daily wear | Women's Jewellery | C | S | /jewellery/women/earrings | Appeals to college and office buyers seeking comfort
+17 | korean style earrings online pakistan | Women's Jewellery | C | S | /jewellery/women/earrings | Captures trending minimalist Korean jewellery demand
+18 | artificial necklaces for women pakistan | Women's Jewellery | C | P | /jewellery/women/necklaces | Primary commercial query for women's neckwear
+19 | dainty pendant necklace for girls | Women's Jewellery | T | S | /jewellery/women/necklaces | Aligns with clover, swan, and heart pendants
+20 | silver heart pendant necklace | Women's Jewellery | T | S | /jewellery/women/necklaces | Direct match for silver heart link pendant range
+21 | minimalist layering chains for women | Women's Jewellery | C | S | /jewellery/women/necklaces | Matches Sleek Oval Link Layering Chain & journal topic
+22 | four leaf clover necklace online | Women's Jewellery | T | S | /jewellery/women/necklaces | Captures high-interest clover jewelry motif demand
+23 | butterfly pendant necklace gift for her | Women's Jewellery | T | S | /shop | Combines motif search with gifting intent
+24 | artificial rings for women online | Women's Jewellery | C | P | /jewellery/women/rings | Primary category term for women's rings
+25 | solitaire band ring artificial pakistan | Women's Jewellery | T | S | /jewellery/women/rings | Matches Channel Solitaire and Sleek Flat Solitaire bands
+26 | micro pave eternity ring online | Women's Jewellery | T | S | /jewellery/women/rings | Specific product match for pave band ring
+27 | black clover ring for girls | Women's Jewellery | T | S | /jewellery/women/rings | Matches Obsidian Clover Statement Ring
+28 | open adjustable clover ring | Women's Jewellery | C | S | /jewellery/women/rings | Matches Pave Clover Open Ring design feature
+29 | artificial bracelets for women pakistan | Women's Jewellery | C | P | /jewellery/women/bracelets | Primary category query for women's wristwear
+30 | love screw bangle bracelet online | Women's Jewellery | T | S | /jewellery/women/bracelets | Matches flagship Love Screw Bangle product
+31 | butterfly charm chain bracelet | Women's Jewellery | T | S | /jewellery/women/bracelets | Exact product style match for charm wristwear
+32 | pearl bow bracelet for girls | Women's Jewellery | T | S | /jewellery/women/bracelets | Specific design match for Pearl Bow Bracelet
+33 | nail cuff bangle bracelet online | Women's Jewellery | T | S | /jewellery/women/bracelets | Matches Nail Elegance Bracelet product line
+34 | floral crystal bracelet for wedding | Women's Jewellery | T | S | /jewellery/women/bracelets | Connects floral/leaf wristwear with festive buyers
+35 | beaded heart chain bracelet | Women's Jewellery | T | S | /jewellery/women/bracelets | Direct catalog match for Beaded Heart Chain
+36 | mens fashion accessories pakistan | Men's Accessories | C | P | /jewellery/men | Primary hub keyword for men's collection
+37 | mens chains online pakistan | Men's Accessories | C | P | /jewellery/men/chains | High-demand commercial keyword for men's neckwear
+38 | korean necklace chain for men | Men's Accessories | T | S | /jewellery/men/chains | Directly aligns with Korean-inspired men's chains
+39 | cuban link steel chain for boys | Men's Accessories | T | S | /jewellery/men/chains | Matches Sterling Key & Engraved Tag Cuban chains
+40 | stainless steel snake chain necklace men | Men's Accessories | T | S | /jewellery/men/chains | Matches Minimalist Star Snake Chain
+41 | crescent star pendant chain for men | Men's Accessories | T | S | /jewellery/men/chains | Matches Crescent & North Star Layered Chain
+42 | iced moissanite tennis chain pakistan | Men's Accessories | T | S | /jewellery/men/chains | Matches Iced 3MM Moissanite Tennis Chain
+43 | obsidian rope cord necklace men | Men's Accessories | T | S | /jewellery/men/chains | Matches Bohemian Shell & Obsidian Cord chains
+44 | mens rings online shopping pakistan | Men's Accessories | C | P | /jewellery/men/rings | Core category query for men's rings
+45 | silver signet ring for men | Men's Accessories | T | S | /jewellery/men/rings | Matches Legacy Crest & Asscher Signet rings
+46 | mens stainless steel band ring | Men's Accessories | T | S | /jewellery/men/rings | Matches Silverwave & Refined Armor band rings
+47 | red aqeeq ring for men pakistan | Men's Accessories | T | S | /jewellery/men/rings | Matches Noor-e-Qalb Red Aqeeq Ring culturally
+48 | mens emerald bezel ring online | Men's Accessories | T | S | /jewellery/men/rings | Matches Imperium Emerald & Sapphire bezel rings
+49 | mens bracelets online pakistan | Men's Accessories | C | P | /jewellery/men/bracelets | Core category keyword for men's wrist accessories
+50 | silver chain bracelet for boys | Men's Accessories | T | S | /jewellery/men/bracelets | Matches Versatile Silver Chain & Chrome Link items
+51 | mens twisted torque cuff bracelet | Men's Accessories | T | S | /jewellery/men/bracelets | Matches Twisted Silver Torque & Leaf Cuff products
+52 | urban leather bracelet for men | Men's Accessories | T | S | /jewellery/men/bracelets | Matches Urban Classic Leather Bracelet
+53 | matte black viper bracelet men | Men's Accessories | T | S | /jewellery/men/bracelets | Matches Viperflex Matte Noir Bracelet
+54 | fashion glasses online pakistan | Fashion Glasses | C | P | /jewellery | Broad eyewear category term matching site terminology
+55 | women rimless square sunglasses pakistan | Fashion Glasses | T | P | /jewellery/women/glasses | Matches Rimless Square & Amber Gradient glasses
+56 | hexagonal frame sunglasses for women | Fashion Glasses | T | S | /jewellery/women/glasses | Matches Warm Bridge Hexagonal Tortoise & Noir glasses
+57 | classic wayfarer glasses for girls | Fashion Glasses | T | S | /jewellery/women/glasses | Matches Bold Edge & Classic Wayfarer Amber models
+58 | oval metal bridge sunglasses women | Fashion Glasses | T | S | /jewellery/women/glasses | Matches Slim Bridge Oval Metal Glasses
+59 | mens aviator glasses online pakistan | Fashion Glasses | T | P | /jewellery/men/glasses | Matches Boom M-1107 SP & Ovision Aviator styles
+60 | polarized rectangular sunglasses for men | Fashion Glasses | T | S | /jewellery/men/glasses | Matches OVision 79-702 Rectangle Polarized Glasses
+61 | flat top browbar glasses men | Fashion Glasses | T | S | /jewellery/men/glasses | Matches Flat-Top Browbar Classic Black Glasses
+62 | matte noir wayfarer sunglasses pakistan | Fashion Glasses | T | S | /jewellery/men/glasses | Matches Matte Noir Square Wayfarer Glasses
+63 | rimless steel tint sunglasses men | Fashion Glasses | T | S | /jewellery/men/glasses | Matches Rimless Rectangular Steel Tint Glasses
+64 | how to layer delicate necklaces | Styling & Care (Info) | I | S | /blog | Maps to Blog post #1 on necklace & ring layering
+65 | how to style mens chains and signet rings | Styling & Care (Info) | I | S | /blog | Maps to Blog post #2 men's style guide
+66 | how to choose glasses for face shape | Styling & Care (Info) | I | P | /blog | High-intent informational eyewear buying guide (Post #3)
+67 | how to care for artificial jewellery plating | Styling & Care (Info) | I | S | /blog | Covered inside Blog post #1 storage & perfume care advice
+68 | best gift jewellery for girlfriend in pakistan | Occasion & Trust | C | S | /shop | High-intent gifting query supported by search engine
+69 | order artificial jewellery on whatsapp pakistan | Customer Care | T | S | /contact-us | Aligns with direct WhatsApp order support channel
+70 | trusted online artificial jewellery brand pakistan | Customer Care | C | S | /about-us | Maps to ZAVAYAA quality promise and brand trust page
+
+--------------------------------------------------------------------------------
+8. KEYWORD CATEGORIES & SEARCH INTENT SUMMARY
+--------------------------------------------------------------------------------
+- Brand & Core Store (10 keywords): Commercial & Transactional
+- Women's Jewellery (25 keywords): Transactional & Commercial (Earrings, Necklaces, Rings, Bracelets)
+- Men's Accessories (18 keywords): Transactional & Commercial (Chains, Rings, Bracelets)
+- Fashion Glasses (10 keywords): Transactional & Commercial (Women & Men eyewear)
+- Styling & Care Guides (4 keywords): Informational (Blog articles)
+- Occasion & Brand Trust (3 keywords): Commercial & Transactional (Shop, About, Contact)
+Total: 70 Unique Keywords across Informational (4), Commercial (27), and Transactional (39).
+
+--------------------------------------------------------------------------------
+9. KEYWORD-TO-PAGE MAPPING
+--------------------------------------------------------------------------------
+- /                              -> Keywords 1, 3, 9
+- /jewellery                     -> Keywords 4, 54
+- /jewellery/women               -> Keyword 11
+- /jewellery/women/earrings      -> Keywords 12, 14, 15, 16, 17 (+ 13 on /product/w-earring-1)
+- /jewellery/women/necklaces     -> Keywords 18, 19, 20, 21, 22
+- /jewellery/women/rings         -> Keywords 24, 25, 26, 27, 28
+- /jewellery/women/bracelets     -> Keywords 29, 30, 31, 32, 33, 34, 35
+- /jewellery/women/glasses       -> Keywords 55, 56, 57, 58
+- /jewellery/men                 -> Keyword 36
+- /jewellery/men/chains          -> Keywords 37, 38, 39, 40, 41, 42, 43
+- /jewellery/men/rings           -> Keywords 44, 45, 46, 47, 48
+- /jewellery/men/bracelets       -> Keywords 49, 50, 51, 52, 53
+- /jewellery/men/glasses         -> Keywords 59, 60, 61, 62, 63
+- /shop                          -> Keywords 2, 5, 6, 7, 10, 23, 68
+- /blog                          -> Keywords 64, 65, 66, 67
+- /about-us                      -> Keywords 8, 70
+- /contact-us                    -> Keyword 69
+
+--------------------------------------------------------------------------------
+10. META TITLES & META DESCRIPTIONS PER PAGE
+--------------------------------------------------------------------------------
+1) Home (/)
+   Title: ZAVAYAA — Artificial Jewellery & Accessories Pakistan
+   Desc : Shop affordable artificial jewellery and fashion glasses online in Pakistan at ZAVAYAA. Explore women's earrings, necklaces, rings, and men's chains with COD.
+2) Jewellery Hub (/jewellery)
+   Title: Jewellery & Glasses Collections for Women & Men – ZAVAYAA
+   Desc : Explore ZAVAYAA artificial jewellery and fashion eyewear categories for women and men including earrings, necklaces, chains, rings, bracelets, and glasses.
+3) Women's Hub (/jewellery/women)
+   Title: Women's Artificial Jewellery & Glasses Collection – ZAVAYAA
+   Desc : Browse women's earrings, necklaces, rings, bracelets, bangles, and fashion glasses online in Pakistan. Trendy daily wear and festive designs at ZAVAYAA.
+4) Men's Hub (/jewellery/men)
+   Title: Men's Chains, Signet Rings, Bracelets & Glasses – ZAVAYAA
+   Desc : Shop men's Korean chains, stainless steel rings, braided bracelets, and polarized eyewear online in Pakistan with Cash on Delivery at ZAVAYAA.
+5) Shop All (/shop)
+   Title: Shop All Artificial Jewellery & Eyewear Online – ZAVAYAA
+   Desc : Browse 94+ artificial jewellery pieces and fashion glasses from Rs. 1,050 to Rs. 3,850. Filter by category, gender, and budget with nationwide COD delivery.
+6) Blog (/blog)
+   Title: Jewellery Styling & Eyewear Care Blog – ZAVAYAA Journal
+   Desc : Read styling guides on layering delicate necklaces, choosing men's chains and signet rings, caring for artificial jewellery, and choosing face-flattering glasses.
+7) About Us (/about-us)
+   Title: About ZAVAYAA – Quality Artificial Jewellery in Pakistan
+   Desc : Learn about ZAVAYAA, our commitment to affordable artificial jewellery craftsmanship, transparent pricing, and direct WhatsApp customer care across Pakistan.
+8) Contact Us (/contact-us)
+   Title: Contact ZAVAYAA – WhatsApp Support & Order Inquiries
+   Desc : Contact ZAVAYAA customer support on WhatsApp or Instagram for artificial jewellery inquiries, Cash on Delivery order help, and gifting advice in Pakistan.
+9) Product Detail Pages (/product/<id>)
+   Dynamic format: "<Product Name> | <Women's/Men's> <Subcategory> – ZAVAYAA"
+
+--------------------------------------------------------------------------------
+11. IMAGE ALT TEXT EXAMPLES
+--------------------------------------------------------------------------------
+- Brand Logo: "Zavayaa Artificial Jewellery Logo"
+- Product Cards:
+  "Velvet Black Bow Studs — Women's earrings by ZAVAYAA"
+  "Sterling Key Pendant Cuban Chain — Men's chains by ZAVAYAA"
+  "Love Screw Bangle — Women's bracelets by ZAVAYAA"
+  "Boom M-1107 SP - Aviator Glasses — Men's glasses by ZAVAYAA"
+- Worn Preview Overlay: "<Product Name> — <Gender> <Subcategory> by ZAVAYAA worn view"
+- Hero 3D Cutouts: "Zavayaa Braided Chain Bracelet", "Zavayaa Noor-e-Qalb Red Aqeeq Ring",
+  "Zavayaa Layered Silver Heart Pendant Necklace", "Zavayaa Sleek Classic Wayfarer Amber Glasses"
+
+--------------------------------------------------------------------------------
+12. XML SITEMAP EXPLANATION
+--------------------------------------------------------------------------------
+File location: `public/sitemap.xml` -> Accessible at:
+https://ais-pre-c33x7b2hk6cjsb25djbxuc-163381608157.asia-east1.run.app/sitemap.xml
+
+Built strictly in the official Sitemap 0.9 XML standard containing 111 URLs:
+- 17 static & category/subcategory landing pages (Home priority 1.0, hubs 0.9, subcategories 0.8, informational 0.6–0.7)
+- 94 individual `/product/<id>` URLs (priority 0.7)
+- Utility routes (`/cart`, `/checkout`) and error pages are excluded cleanly.
+
+--------------------------------------------------------------------------------
+13. ROBOTS.TXT EXPLANATION
+--------------------------------------------------------------------------------
+File location: `public/robots.txt` -> Accessible at:
+https://ais-pre-c33x7b2hk6cjsb25djbxuc-163381608157.asia-east1.run.app/robots.txt
+
+Directives:
+- `User-agent: *` applies to all compliant search crawlers.
+- `Allow` permits public store pages plus `/assets/` and `/src/assets/` so search
+  engines can render CSS, JS bundles, and product imagery properly.
+- `Disallow` prevents crawl budget waste on `/cart`, `/checkout`, and `/api/`.
+- Declares exact finalized `Sitemap:` URL.
+
+--------------------------------------------------------------------------------
+14. SCHEMA MARKUP DETAILS
+--------------------------------------------------------------------------------
+Implemented via JSON-LD (`application/ld+json` `#zavayaa-jsonld`) in `index.html`
+and dynamically updated per route by `src/utils/seo.ts`:
+  - `Organization`: Brand name, finalized URL, logo, Instagram `sameAs`, WhatsApp support `ContactPoint`.
+  - `WebSite`: Brand identity + `SearchAction` targeting `/shop?q={search_term_string}`.
+  - `BreadcrumbList`: Route-aware trail matching visual breadcrumbs.
+  - `CollectionPage`: Category name, description, and canonical URL on collection routes.
+  - `Product`: Product name, description, SKU, category, image, Brand (`ZAVAYAA`),
+    and real Offer (`priceCurrency: "PKR"`, exact product `price`, `InStock`). No fabricated
+    aggregateRating or fake review objects were added.
+
+--------------------------------------------------------------------------------
+15. INTERNAL LINKING STRATEGY
+--------------------------------------------------------------------------------
+- Global `<header>` navbar & global `<footer>` provide single-click semantic `<a href>`
+  links across `/`, `/jewellery`, `/shop`, `/blog`, `/about-us`, and `/contact-us`.
+- Home, Jewellery, and Shop All product grids link directly via `<a href="/product/<id>">`
+  anchors into individual product detail pages.
+- Product Detail pages include breadcrumb links back to `/` and `/jewellery`.
+- Jewellery Collections display visible breadcrumb links up to `/jewellery` and
+  `/jewellery/<gender>`.
+
+--------------------------------------------------------------------------------
+16. EXTERNAL LINKING STRATEGY
+--------------------------------------------------------------------------------
+- Official social and direct-order links use clean `rel="noopener noreferrer"` and
+  `target="_blank"`:
+  - Official Instagram: https://www.instagram.com/zavayaa.pk?lqvp=MW5qa2hydW9zMzE5bQ==
+  - Official WhatsApp Support/Orders: https://wa.me/923156658726
+  - Messenger support link in Footer (`https://m.me/` -> recommended to update with final Facebook Page username once created).
+
+--------------------------------------------------------------------------------
+17. MOBILE SEO
+--------------------------------------------------------------------------------
+- `<meta name="viewport" content="width=device-width, initial-scale=1.0" />` present.
+- Responsive Tailwind breakpoints (`sm:`, `md:`, `lg:`) across navbar, 3D slider,
+  product grids, slide-out mobile filter drawer, and cart/checkout.
+- Touch-friendly tap targets, reduced-motion accessibility support (`prefers-reduced-motion`),
+  and mobile-scroll parallax instead of cursor hover dependency.
+
+--------------------------------------------------------------------------------
+18. WEBSITE SPEED OPTIMIZATION
+--------------------------------------------------------------------------------
+- Preload hint (`<link rel="preload" as="image" href="/src/assets/images/hero_3d_bracelet.png">`)
+  for instant hero LCP rendering.
+- `loading="eager"` + `fetchPriority="high"` on first hero slide; `loading="lazy"` +
+  `decoding="async"` on offscreen catalog & secondary images.
+- Lightweight CSS transforms (`will-change: transform`) for 3D floating animations
+  without heavy 3D libraries.
+- Zero unused animation or heavy tracker scripts.
+
+--------------------------------------------------------------------------------
+19. GOOGLE SEARCH CONSOLE SETUP INSTRUCTIONS
+--------------------------------------------------------------------------------
+1. Open Google Search Console (https://search.google.com/search-console).
+2. Choose "URL prefix" property type and enter:
+   https://ais-pre-c33x7b2hk6cjsb25djbxuc-163381608157.asia-east1.run.app/
+3. Verify ownership via HTML meta tag (add `<meta name="google-site-verification" ...>`
+   to `index.html`) or Google Analytics.
+4. Once verified, open Indexing -> Sitemaps and submit `sitemap.xml`.
+5. Use URL Inspection on `/`, `/jewellery`, `/shop`, and sample `/product/<id>` URLs
+   to verify live render, canonical detection, and structured data eligibility.
+
+--------------------------------------------------------------------------------
+20. SEO TESTING & VERIFICATION CHECKLIST (RUN ON CODEBASE)
+--------------------------------------------------------------------------------
+Tests executed against repository and production build:
+  [PASS] `public/sitemap.xml` XML syntax well-formed, 111 valid absolute URLs.
+  [PASS] `public/robots.txt` valid syntax, allows `/` & assets, blocks `/cart`,
+         `/checkout`, `/api/`, includes exact Sitemap URL.
+  [PASS] TypeScript check (`tsc --noEmit`) passed with 0 errors.
+  [PASS] Production build (`vite build`) succeeded; verified `dist/sitemap.xml`,
+         `dist/robots.txt`, and `dist/src/assets/...` present in build output.
+  [PASS] Canonical resolution unit check verified unique self-referencing HTTPS
+         canonicals per route and noindex on `/cart`, `/checkout`, and 404.
+  [PASS] All 94 product images + 4 hero PNG images verified existing on disk (0 broken).
+  [PASS] Schema JSON-LD parsed and validated for Home, Collection, and Product routes.
+  [PASS] Heading structure audited across pages (semantic H1 -> H2 -> H3 order).
+
+--------------------------------------------------------------------------------
+21. COMPLETED SEO IMPROVEMENTS
+--------------------------------------------------------------------------------
+- Created `public/sitemap.xml` (111 URLs) & `public/robots.txt`.
+- Built `src/utils/seo.ts` managing per-route titles, descriptions, canonical URLs,
+  Open Graph tags, Twitter Cards, robots directives, and JSON-LD structured data.
+- Upgraded `src/App.tsx` to clean History API routing with browser back/forward
+  support, `/shop?q=...` SearchAction handling, and dedicated 404 page handling.
+- Updated `index.html` with base canonical, robots meta, sitemap link, OG/Twitter,
+  hero LCP preload, and initial Organization/WebSite JSON-LD.
+- Added descriptive product ALT tags, semantic `<a href>` internal navigation links
+  (Navbar, Footer, ProductCard, ProductDetail breadcrumbs), lazy/eager image
+  loading attributes, and proper semantic heading hierarchy without altering design.
+
+--------------------------------------------------------------------------------
+22. PENDING SEO ACTIVITIES (EXTERNAL / POST-DEPLOYMENT)
+--------------------------------------------------------------------------------
+- Verify property inside Google Search Console and submit `sitemap.xml`.
+- Run Google Rich Results Test & PageSpeed Insights on live deployed Cloud Run URL
+  (external live Google server crawls cannot run from local build container).
+- Update Footer Messenger placeholder (`https://m.me/`) with ZAVAYAA's official
+  Facebook Page handle when active.
+- Begin off-page backlink outreach, social link sharing, and Google Business setup.
+
+--------------------------------------------------------------------------------
+23. FUTURE RECOMMENDATIONS
+--------------------------------------------------------------------------------
+1. Add server-side rendering (SSR) or static pre-rendering (`vite-ssg` / Express
+   HTML injection per route) if search engines require pre-hydrated route `<title>`
+   and Product JSON-LD without JavaScript execution on deep `/product/:id` URLs.
+2. Convert remaining heavy PNG/JPEG thumbnails to WebP/AVIF for further payload savings.
+3. Expand the Zavayaa Blog monthly with seasonal Eid, wedding, and men's styling posts
+   interlinked with category landing pages.
+4. Collect genuine post-purchase customer reviews so valid `aggregateRating` markup
+   can be legitimately added to Product Schema in the future.
+================================================================================

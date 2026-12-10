@@ -15,6 +15,8 @@ interface FloatingImageProps {
   onClick?: (e: React.MouseEvent<HTMLDivElement>) => void;
   title?: string;
   framed?: boolean;
+  loading?: 'eager' | 'lazy';
+  fetchPriority?: 'high' | 'low' | 'auto';
   children?: React.ReactNode;
 }
 
@@ -41,6 +43,8 @@ export const FloatingImage: React.FC<FloatingImageProps> = ({
   onClick,
   title,
   framed = false,
+  loading = 'lazy',
+  fetchPriority = 'auto',
   children,
 }) => {
   const reactId = useId();
@@ -215,6 +219,9 @@ export const FloatingImage: React.FC<FloatingImageProps> = ({
           <img
             src={src}
             alt={alt}
+            loading={loading}
+            decoding="async"
+            fetchPriority={fetchPriority}
             className={`bg-transparent select-none ${
               hoverSrc
                 ? `transition-opacity duration-300 ease-out ${
@@ -230,6 +237,8 @@ export const FloatingImage: React.FC<FloatingImageProps> = ({
             <img
               src={hoverSrc}
               alt={`${alt} worn view`}
+              loading="lazy"
+              decoding="async"
               className={`absolute inset-0 bg-transparent select-none pointer-events-none transition-opacity duration-300 ease-out ${
                 forceHover ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
               } ${imgClassName}`}

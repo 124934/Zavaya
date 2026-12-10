@@ -12,37 +12,37 @@ export const ContactUs: React.FC = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16 bg-white text-[#1A1816]">
+    <div className="max-w-[1540px] mx-auto px-3 sm:px-5 lg:px-6 py-8 sm:py-16 space-y-8 sm:space-y-16 bg-white text-[#1A1816]">
       
       {/* Header */}
-      <div className="text-center space-y-3 max-w-2xl mx-auto">
-        <span className="text-xs uppercase tracking-[0.25em] text-[#B8924A] font-bold">Get In Touch</span>
-        <h1 className="font-serif text-4xl sm:text-5xl font-bold text-[#1A1816]">
+      <div className="text-center space-y-2.5 sm:space-y-3 max-w-2xl mx-auto">
+        <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] text-[#B8924A] font-bold">Get In Touch</span>
+        <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#1A1816]">
           Contact Us
         </h1>
-        <p className="text-base text-[#5C564E] font-light leading-relaxed">
+        <p className="text-sm sm:text-base text-[#5C564E] font-light leading-relaxed">
           Have questions about our artificial jewellery or need assistance with an order? We are here to help.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-12">
         
         {/* Contact Information */}
-        <div className="bg-[#FAF8F3] p-8 sm:p-12 rounded-3xl border border-[#C5A46D]/25 shadow-sm space-y-8">
-          <h2 className="font-serif text-2xl font-bold text-[#1A1816]">
+        <div className="bg-[#FAF8F3] p-5 sm:p-12 rounded-2xl sm:rounded-3xl border border-[#C5A46D]/25 shadow-sm space-y-5 sm:space-y-8">
+          <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1A1816]">
             Customer Support
           </h2>
-          <p className="text-sm text-[#5C564E] font-light">
+          <p className="text-xs sm:text-sm text-[#5C564E] font-light">
             Reach out instantly via WhatsApp or our official Instagram community.
           </p>
 
-          <div className="space-y-6">
+          <div className="space-y-3.5 sm:space-y-6">
             <div className="flex items-center gap-4">
               <a
                 href="https://wa.me/923156658726"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 px-6 py-4 rounded-2xl bg-[#25D366] text-white font-semibold text-sm shadow-sm hover:bg-[#20ba5a] transition-colors"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-3 px-5 sm:px-6 py-3.5 sm:py-4 rounded-xl sm:rounded-2xl bg-[#25D366] text-white font-semibold text-sm shadow-sm hover:bg-[#20ba5a] transition-colors"
               >
                 <MessageCircle className="w-5 h-5" /> Chat on WhatsApp
               </a>
@@ -53,7 +53,7 @@ export const ContactUs: React.FC = () => {
                 href="https://www.instagram.com/zavayaa.pk?lqvp=MW5qa2hydW9zMzE5bQ=="
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 px-6 py-4 rounded-2xl bg-gradient-to-r from-[#833AB4] via-[#FD1D1D] to-[#F77737] text-white font-semibold text-sm shadow-sm hover:opacity-95 transition-opacity"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-3 px-5 sm:px-6 py-3.5 sm:py-4 rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#833AB4] via-[#FD1D1D] to-[#F77737] text-white font-semibold text-sm shadow-sm hover:opacity-95 transition-opacity"
               >
                 <Instagram className="w-5 h-5" /> Follow on Instagram
               </a>
@@ -62,7 +62,7 @@ export const ContactUs: React.FC = () => {
         </div>
 
         {/* Contact Form */}
-        <div className="bg-[#FAF8F3] p-8 sm:p-12 rounded-3xl border border-[#C5A46D]/25 shadow-sm flex flex-col justify-center">
+        <div className="bg-[#FAF8F3] p-5 sm:p-12 rounded-2xl sm:rounded-3xl border border-[#C5A46D]/25 shadow-sm flex flex-col justify-center">
           {submitted ? (
             <div className="text-center py-12 space-y-4">
               <div className="w-16 h-16 rounded-full bg-[#C5A46D]/15 text-[#B8924A] flex items-center justify-center mx-auto">

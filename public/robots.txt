@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+Allow: /jewellery
+Allow: /shop
+Allow: /blog
+Allow: /about-us
+Allow: /contact-us
+Allow: /product/
+Allow: /assets/
+Allow: /src/assets/
+
+Disallow: /cart
+Disallow: /checkout
+Disallow: /api/
+
+Sitemap: https://ais-pre-c33x7b2hk6cjsb25djbxuc-163381608157.asia-east1.run.app/sitemap.xml

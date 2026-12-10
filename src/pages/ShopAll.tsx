@@ -10,6 +10,14 @@ interface ShopAllProps {
   onViewDetails: (product: Product) => void;
   initialSearchQuery?: string;
   setCurrentPage?: (page: string) => void;
+  selectedGender?: Gender | 'all';
+  setSelectedGender?: (gender: Gender | 'all') => void;
+  selectedSubcategory?: string;
+  setSelectedSubcategory?: (sub: string) => void;
+  sortBy?: string;
+  setSortBy?: (sort: string) => void;
+  maxPrice?: number;
+  setMaxPrice?: (price: number) => void;
 }
 
 export const ShopAll: React.FC<ShopAllProps> = ({
@@ -18,13 +26,30 @@ export const ShopAll: React.FC<ShopAllProps> = ({
   onViewDetails,
   initialSearchQuery = '',
   setCurrentPage,
+  selectedGender: controlledGender,
+  setSelectedGender: setControlledGender,
+  selectedSubcategory: controlledSubcategory,
+  setSelectedSubcategory: setControlledSubcategory,
+  sortBy: controlledSortBy,
+  setSortBy: setControlledSortBy,
+  maxPrice: controlledMaxPrice,
+  setMaxPrice: setControlledMaxPrice,
 }) => {
   const [searchQuery, setSearchQuery] = useState(initialSearchQuery);
-  const [selectedGender, setSelectedGender] = useState<Gender | 'all'>('all');
-  const [selectedSubcategory, setSelectedSubcategory] = useState<string>('all');
-  const [sortBy, setSortBy] = useState<string>('featured');
-  const [maxPrice, setMaxPrice] = useState<number>(4000);
+  const [localGender, setLocalGender] = useState<Gender | 'all'>('all');
+  const [localSubcategory, setLocalSubcategory] = useState<string>('all');
+  const [localSortBy, setLocalSortBy] = useState<string>('featured');
+  const [localMaxPrice, setLocalMaxPrice] = useState<number>(4000);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+
+  const selectedGender = controlledGender ?? localGender;
+  const setSelectedGender = setControlledGender ?? setLocalGender;
+  const selectedSubcategory = controlledSubcategory ?? localSubcategory;
+  const setSelectedSubcategory = setControlledSubcategory ?? setLocalSubcategory;
+  const sortBy = controlledSortBy ?? localSortBy;
+  const setSortBy = setControlledSortBy ?? setLocalSortBy;
+  const maxPrice = controlledMaxPrice ?? localMaxPrice;
+  const setMaxPrice = setControlledMaxPrice ?? setLocalMaxPrice;
 
   useEffect(() => {
     setSearchQuery(initialSearchQuery);
@@ -73,40 +98,40 @@ export const ShopAll: React.FC<ShopAllProps> = ({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 text-[#1A1816]">
+    <div className="max-w-[1540px] mx-auto px-3 sm:px-5 lg:px-6 py-6 sm:py-12 space-y-5 sm:space-y-8 text-[#1A1816]">
       
       {/* Back button on the LEFT */}
       {setCurrentPage && (
         <div className="flex justify-start">
           <button
             onClick={() => setCurrentPage('home')}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white border border-[#C5A46D] text-[#B8924A] text-xs font-semibold rounded-full hover:bg-[#C5A46D] hover:text-white transition-colors shadow-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-2 sm:py-2.5 bg-white border border-[#C5A46D] text-[#B8924A] text-xs font-semibold rounded-full hover:bg-[#C5A46D] hover:text-white transition-colors shadow-sm cursor-pointer"
           >
-            <ArrowLeft className="w-4 h-4" /> Back to Home
+            <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> Back to Home
           </button>
         </div>
       )}
 
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-gray-200 pb-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-gray-200 pb-4 sm:pb-6">
         <div>
-          <span className="text-xs uppercase tracking-[0.25em] text-[#B8924A] font-bold">Catalogue</span>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#1A1816] mt-1">
+          <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] text-[#B8924A] font-bold">Catalogue</span>
+          <h1 className="font-serif text-2xl sm:text-4xl font-bold text-[#1A1816] mt-1">
             Shop All Artificial Jewellery
           </h1>
-          <p className="text-sm text-[#5C564E] mt-1 font-light">
+          <p className="text-xs sm:text-sm text-[#5C564E] mt-1 font-light">
             Exquisite designs available for delivery nationwide.
           </p>
         </div>
 
         {/* Sort & Mobile Filter Toggle */}
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2 bg-[#FAF8F3] border border-[#C5A46D]/35 rounded-xl px-4 py-2 shadow-sm">
-            <span className="text-xs text-[#5C564E] font-medium">Sort by:</span>
+        <div className="grid grid-cols-2 sm:flex items-center gap-2.5 sm:gap-4 w-full md:w-auto">
+          <div className="flex items-center justify-between gap-1.5 sm:gap-2 bg-[#FAF8F3] border border-[#C5A46D]/35 rounded-xl px-3 sm:px-4 py-2 shadow-sm min-w-0">
+            <span className="text-[11px] sm:text-xs text-[#5C564E] font-medium shrink-0">Sort:</span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="text-xs font-semibold bg-transparent focus:outline-none text-[#1A1816]"
+              className="text-[11px] sm:text-xs font-semibold bg-transparent focus:outline-none text-[#1A1816] min-w-0 truncate"
             >
               <option value="featured" className="bg-white text-[#1A1816]">Featured</option>
               <option value="price-low" className="bg-white text-[#1A1816]">Price: Low to High</option>
@@ -117,9 +142,9 @@ export const ShopAll: React.FC<ShopAllProps> = ({
 
           <button
             onClick={() => setMobileFilterOpen(!mobileFilterOpen)}
-            className="lg:hidden flex items-center gap-2 px-4 py-2 bg-[#1A1816] text-white text-xs font-semibold rounded-xl shadow-sm cursor-pointer"
+            className="lg:hidden flex items-center justify-center gap-2 px-3 sm:px-4 py-2 bg-[#1A1816] text-white text-xs font-semibold rounded-xl shadow-sm cursor-pointer"
           >
-            <SlidersHorizontal className="w-4 h-4" /> Filters
+            <SlidersHorizontal className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> Filters
           </button>
         </div>
       </div>
@@ -140,7 +165,7 @@ export const ShopAll: React.FC<ShopAllProps> = ({
           {/* Search Filter */}
           <div className="space-y-3 bg-[#FAF8F3] p-6 rounded-2xl border border-[#C5A46D]/25 shadow-sm">
             <div className="flex items-center justify-between">
-              <h4 className="font-serif text-sm font-bold text-[#1A1816]">Search Product</h4>
+              <h2 className="font-serif text-sm font-bold text-[#1A1816]">Search Product</h2>
               {searchQuery.trim() && (
                 <button
                   onClick={() => setSearchQuery('')}
@@ -180,7 +205,7 @@ export const ShopAll: React.FC<ShopAllProps> = ({
 
           {/* Gender Filter */}
           <div className="space-y-3 bg-[#FAF8F3] p-6 rounded-2xl border border-[#C5A46D]/25 shadow-sm">
-            <h4 className="font-serif text-sm font-bold text-[#1A1816]">Category</h4>
+            <h2 className="font-serif text-sm font-bold text-[#1A1816]">Category</h2>
             <div className="space-y-2 text-xs">
               {[
                 { id: 'all', name: 'All Collections' },
@@ -203,7 +228,7 @@ export const ShopAll: React.FC<ShopAllProps> = ({
 
           {/* Subcategory Filter */}
           <div className="space-y-3 bg-[#FAF8F3] p-6 rounded-2xl border border-[#C5A46D]/25 shadow-sm">
-            <h4 className="font-serif text-sm font-bold text-[#1A1816]">Subcategory</h4>
+            <h2 className="font-serif text-sm font-bold text-[#1A1816]">Subcategory</h2>
             <div className="space-y-2 text-xs max-h-48 overflow-y-auto">
               <label className="flex items-center gap-2.5 cursor-pointer text-[#5C564E] hover:text-[#B8924A]">
                 <input
@@ -240,7 +265,7 @@ export const ShopAll: React.FC<ShopAllProps> = ({
           {/* Price Range Filter */}
           <div className="space-y-3 bg-[#FAF8F3] p-6 rounded-2xl border border-[#C5A46D]/25 shadow-sm">
             <div className="flex items-center justify-between">
-              <h4 className="font-serif text-sm font-bold text-[#1A1816]">Max Price</h4>
+              <h2 className="font-serif text-sm font-bold text-[#1A1816]">Max Price</h2>
               <span className="text-xs font-semibold text-[#B8924A] tabular-nums">Rs. {maxPrice.toLocaleString()}</span>
             </div>
             <input
@@ -280,7 +305,7 @@ export const ShopAll: React.FC<ShopAllProps> = ({
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
               {filteredProducts.map((product) => (
                 <ProductCard
                   key={product.id}
