@@ -1,7 +1,7 @@
 export type Gender = 'women' | 'men';
 
-export type WomenSubcategory = 'earrings' | 'necklaces' | 'rings' | 'bracelets' | 'bangles';
-export type MenSubcategory = 'chains' | 'rings' | 'bracelets' | 'pendants';
+export type WomenSubcategory = 'earrings' | 'necklaces' | 'rings' | 'bracelets' | 'glasses';
+export type MenSubcategory = 'chains' | 'rings' | 'bracelets' | 'glasses';
 export type Subcategory = WomenSubcategory | MenSubcategory;
 
 export interface Product {
@@ -13,6 +13,7 @@ export interface Product {
   originalPrice?: number;
   discount?: number;
   image: string;
+  hoverImage?: string;
   description: string;
   isNewArrival?: boolean;
   isBestSeller?: boolean;

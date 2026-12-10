@@ -1,5 +1,6 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { ArrowRight } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { FloatingImage } from './FloatingImage';
 
 interface HeroSliderProps {
   onShopNow: () => void;
@@ -12,301 +13,114 @@ interface Slide {
   alt: string;
 }
 
-interface GlassShard {
-  id: number;
-  clipPath: string;
-  tx: string;
-  ty: string;
-  tz: string;
-  rx: string;
-  ry: string;
-  rz: string;
-  delay: string;
-  sheenOpacity: number;
-}
-
-// 24 irregular triangular glass shards seamlessly tiling 100% of the hero frame
-const SHARD_VERTICES: [number, number][][] = [
-  [
-    [0, 0],
-    [25, 0],
-    [52, 0],
-    [76, 0],
-    [100, 0],
-  ],
-  [
-    [0, 33],
-    [21, 29],
-    [55, 38],
-    [74, 28],
-    [100, 36],
-  ],
-  [
-    [0, 67],
-    [29, 73],
-    [46, 62],
-    [80, 71],
-    [100, 65],
-  ],
-  [
-    [0, 100],
-    [24, 100],
-    [51, 100],
-    [77, 100],
-    [100, 100],
-  ],
-];
-
-const GLASS_SHARDS: GlassShard[] = (() => {
-  const shards: GlassShard[] = [];
-  let id = 0;
-
-  for (let row = 0; row < 3; row++) {
-    for (let col = 0; col < 4; col++) {
-      const tl = SHARD_VERTICES[row][col];
-      const tr = SHARD_VERTICES[row][col + 1];
-      const bl = SHARD_VERTICES[row + 1][col];
-      const br = SHARD_VERTICES[row + 1][col + 1];
-
-      const triangles: [[number, number], [number, number], [number, number]][] =
-        (row + col) % 2 === 0
-          ? [
-              [tl, tr, br],
-              [tl, br, bl],
-            ]
-          : [
-              [tl, tr, bl],
-              [tr, br, bl],
-            ];
-
-      triangles.forEach((tri, tIdx) => {
-        const cx = (tri[0][0] + tri[1][0] + tri[2][0]) / 3;
-        const cy = (tri[0][1] + tri[1][1] + tri[2][1]) / 3;
-
-        // Impact origin near center-left
-        const dx = cx - 48;
-        const dy = cy - 46;
-        const dist = Math.hypot(dx, dy) || 1;
-        const impulse = 190 + ((id * 43) % 180);
-
-        const tx = Math.round((dx / dist) * impulse + ((id % 3) - 1) * 40);
-        const ty = Math.round((dy / dist) * impulse + 85 + tIdx * 35);
-        const tz = 160 + ((id * 61) % 280);
-        const rx = (id % 2 === 0 ? 1 : -1) * (35 + ((id * 19) % 55));
-        const ry = (id % 3 === 0 ? 1 : -1) * (25 + ((id * 29) % 55));
-        const rz = (id % 2 === 0 ? 1 : -1) * (20 + ((id * 23) % 50));
-        const delay = Math.round((dist / 75) * 110);
-        const sheenOpacity = id % 3 === 0 ? 0.32 : id % 2 === 0 ? 0.18 : 0.08;
-
-        shards.push({
-          id: id++,
-          clipPath: `polygon(${tri[0][0]}% ${tri[0][1]}%, ${tri[1][0]}% ${tri[1][1]}%, ${tri[2][0]}% ${tri[2][1]}%)`,
-          tx: `${tx}px`,
-          ty: `${ty}px`,
-          tz: `${tz}px`,
-          rx: `${rx}deg`,
-          ry: `${ry}deg`,
-          rz: `${rz}deg`,
-          delay: `${delay}ms`,
-          sheenOpacity,
-        });
-      });
-    }
-  }
-  return shards;
-})();
-
-const CRACK_LINES: string[] = (() => {
-  const lines: string[] = [];
-  for (let row = 0; row < 3; row++) {
-    for (let col = 0; col < 4; col++) {
-      const tl = SHARD_VERTICES[row][col];
-      const tr = SHARD_VERTICES[row][col + 1];
-      const bl = SHARD_VERTICES[row + 1][col];
-      const br = SHARD_VERTICES[row + 1][col + 1];
-      lines.push(`M${tl[0]},${tl[1]} L${tr[0]},${tr[1]}`);
-      lines.push(`M${tl[0]},${tl[1]} L${bl[0]},${bl[1]}`);
-      if ((row + col) % 2 === 0) {
-        lines.push(`M${tl[0]},${tl[1]} L${br[0]},${br[1]}`);
-      } else {
-        lines.push(`M${tr[0]},${tr[1]} L${bl[0]},${bl[1]}`);
-      }
-    }
-  }
-  return lines;
-})();
-
-export const HeroSlider: React.FC<HeroSliderProps> = ({
-  onExploreJewellery,
-}) => {
+export const HeroSlider: React.FC<HeroSliderProps> = () => {
   const slides: Slide[] = [
     {
       id: 1,
-      image: '/src/assets/images/hero_jewellery_banner_1796558918660.jpg',
-      alt: 'Zavayaa Luxury Artificial Jewellery Collection',
+      image: '/src/assets/images/hero_3d_bracelet.png',
+      alt: 'Zavayaa Braided Chain Bracelet',
     },
     {
       id: 2,
-      image: '/src/assets/images/slider_royal_choker_1796565276780.jpg',
-      alt: 'Zavayaa Royal Bridal Choker Collection',
+      image: '/src/assets/images/hero_3d_ring.png',
+      alt: 'Zavayaa Sculpted Signet Ring',
     },
     {
       id: 3,
-      image: '/src/assets/images/slider_men_collection_1796565276743.jpg',
-      alt: "Zavayaa Men's Luxury Chains and Rings",
+      image: '/src/assets/images/hero_3d_earrings.png',
+      alt: 'Zavayaa Filigree Crystal Chandelier Earrings',
     },
     {
       id: 4,
-      image: '/src/assets/images/featured_necklace_1796558919333.jpg',
-      alt: 'Zavayaa Handcrafted Heritage Necklace',
+      image: '/src/assets/images/hero_3d_glasses.png',
+      alt: 'Zavayaa Rimless Amber Gradient Glasses',
     },
   ];
 
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [shatteringSlide, setShatteringSlide] = useState<number | null>(null);
-  const [shatterKey, setShatterKey] = useState(0);
-  const shatterTimerRef = useRef<number | null>(null);
 
-  const triggerSlideTransition = useCallback(
-    (nextIndex: number) => {
-      if (nextIndex === currentSlide) return;
-      if (shatterTimerRef.current) {
-        window.clearTimeout(shatterTimerRef.current);
-      }
-      setShatteringSlide(currentSlide);
-      setShatterKey((prev) => prev + 1);
-      setCurrentSlide(nextIndex);
-
-      shatterTimerRef.current = window.setTimeout(() => {
-        setShatteringSlide(null);
-      }, 1350);
-    },
-    [currentSlide]
-  );
-
-  // Automatic slide transition with glass shatter effect every 4 seconds
   useEffect(() => {
     const timer = setInterval(() => {
-      const next = (currentSlide + 1) % slides.length;
-      triggerSlideTransition(next);
-    }, 4000);
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, 4500);
     return () => clearInterval(timer);
-  }, [currentSlide, slides.length, triggerSlideTransition]);
+  }, [slides.length]);
 
-  useEffect(() => {
-    return () => {
-      if (shatterTimerRef.current) {
-        window.clearTimeout(shatterTimerRef.current);
-      }
-    };
-  }, []);
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+  };
 
-  const activeSlide = slides[currentSlide];
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % slides.length);
+  };
 
   return (
-    <div className="relative w-full h-[460px] sm:h-[560px] lg:h-[640px] overflow-hidden bg-[#0D0D0D] border-b border-[#D4AF37]/30 select-none">
-      
-      {/* Incoming / Active Slide Layer */}
-      <div className="absolute inset-0 z-10">
-        <img
-          key={`active-img-${activeSlide.id}`}
-          src={activeSlide.image}
-          alt={activeSlide.alt}
-          className="w-full h-full object-cover scale-105 transition-transform duration-7000 ease-out"
-          referrerPolicy="no-referrer"
-        />
-        {/* Subtle Edge Vignette so jewelry photos remain vivid and button stays crisp */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/25" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-transparent to-transparent" />
-      </div>
+    <div className="relative w-full h-[420px] sm:h-[510px] lg:h-[580px] overflow-hidden bg-gradient-to-b from-white via-[#FAF8F3]/60 to-white select-none flex items-center justify-center group">
+      {/* Subtle 3D Ambient Stage Reflection */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-14 mx-auto w-[280px] sm:w-[420px] h-16 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(197,164,109,0.22)_0%,rgba(26,24,22,0.06)_45%,transparent_75%)] blur-xl"
+      />
 
-      {/* Glass Shatter Effect Layer (Outgoing slide breaks into 24 3D glass shards) */}
-      {shatteringSlide !== null && (
-        <div
-          key={`shatter-layer-${shatterKey}`}
-          className="absolute inset-0 z-20 pointer-events-none overflow-hidden"
-          style={{ perspective: '1200px' }}
-          aria-hidden="true"
-        >
-          {GLASS_SHARDS.map((shard) => (
-            <div
-              key={shard.id}
-              className="absolute inset-0 glass-shard"
-              style={
-                {
-                  clipPath: shard.clipPath,
-                  '--tx': shard.tx,
-                  '--ty': shard.ty,
-                  '--tz': shard.tz,
-                  '--rx': shard.rx,
-                  '--ry': shard.ry,
-                  '--rz': shard.rz,
-                  '--delay': shard.delay,
-                } as React.CSSProperties
-              }
-            >
-              <img
-                src={slides[shatteringSlide].image}
-                alt=""
-                className="w-full h-full object-cover scale-105"
-                referrerPolicy="no-referrer"
-              />
-              {/* Glossy Glass Facet Reflection */}
-              <div
-                className="absolute inset-0"
-                style={{
-                  background: `linear-gradient(135deg, rgba(255,255,255,${shard.sheenOpacity}) 0%, rgba(212,175,55,0.08) 50%, rgba(0,0,0,0.35) 100%)`,
-                }}
-              />
-            </div>
-          ))}
-
-          {/* Crisp White/Silver Glass Fracture Crack Lines */}
-          <svg
-            className="absolute inset-0 w-full h-full glass-crack-overlay"
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
+      {/* 3D Floating Transparent Cutout Jewellery Slides */}
+      {slides.map((slide, idx) => {
+        const isActive = idx === currentSlide;
+        return (
+          <div
+            key={slide.id}
+            className={`absolute inset-0 flex items-center justify-center px-6 pb-10 transition-all duration-700 ease-out ${
+              isActive
+                ? 'opacity-100 scale-100 z-10'
+                : 'opacity-0 scale-95 z-0 pointer-events-none'
+            }`}
           >
-            {CRACK_LINES.map((d, idx) => (
-              <path
-                key={idx}
-                d={d}
-                stroke="rgba(255,255,255,0.88)"
-                strokeWidth="0.28"
-                fill="none"
-              />
-            ))}
-          </svg>
-        </div>
-      )}
+            <FloatingImage
+              src={slide.image}
+              alt={slide.alt}
+              seed={slide.id * 97}
+              floatAmplitude={15}
+              maxTilt={15}
+              parallaxSpeed={0.04}
+              framed={false}
+              dropShadow="drop-shadow(0 26px 30px rgba(26, 24, 22, 0.20)) drop-shadow(0 10px 16px rgba(197, 164, 109, 0.16))"
+              className="w-[290px] h-[290px] sm:w-[390px] sm:h-[390px] lg:w-[440px] lg:h-[440px] flex items-center justify-center"
+              imgClassName="max-w-full max-h-full w-auto h-auto object-contain"
+            />
+          </div>
+        );
+      })}
 
-      {/* Only "Explore Jewellery" Option (No Extra Text on Slider) */}
-      <div className="relative z-30 max-w-7xl mx-auto h-full px-6 sm:px-12 lg:px-16 flex items-center justify-start pointer-events-none">
-        <button
-          onClick={onExploreJewellery}
-          className="pointer-events-auto px-7 py-3.5 bg-black/65 border-2 border-[#D4AF37] text-[#D4AF37] font-semibold text-sm rounded-full hover:bg-[#D4AF37] hover:text-[#121212] transition-all backdrop-blur-md shadow-2xl flex items-center gap-2.5 group cursor-pointer"
-        >
-          <span>Explore Jewellery</span>
-          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-        </button>
-      </div>
+      {/* Minimal Navigation Arrows */}
+      <button
+        onClick={prevSlide}
+        aria-label="Previous piece"
+        className="hidden sm:flex absolute left-6 lg:left-12 z-20 w-10 h-10 rounded-full items-center justify-center bg-white/85 border border-[#C5A46D]/35 text-[#1A1816] hover:bg-[#1A1816] hover:text-white transition-all opacity-0 group-hover:opacity-100 shadow-sm cursor-pointer"
+      >
+        <ChevronLeft className="w-5 h-5" />
+      </button>
+      <button
+        onClick={nextSlide}
+        aria-label="Next piece"
+        className="hidden sm:flex absolute right-6 lg:right-12 z-20 w-10 h-10 rounded-full items-center justify-center bg-white/85 border border-[#C5A46D]/35 text-[#1A1816] hover:bg-[#1A1816] hover:text-white transition-all opacity-0 group-hover:opacity-100 shadow-sm cursor-pointer"
+      >
+        <ChevronRight className="w-5 h-5" />
+      </button>
 
       {/* Slide Indicators (Dots) */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2.5">
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 bg-white/85 backdrop-blur-sm border border-[#C5A46D]/30 px-3.5 py-2 rounded-full shadow-sm">
         {slides.map((_, idx) => (
           <button
             key={idx}
-            onClick={() => triggerSlideTransition(idx)}
+            onClick={() => setCurrentSlide(idx)}
             aria-label={`Go to slide ${idx + 1}`}
             className={`transition-all duration-300 rounded-full cursor-pointer ${
               idx === currentSlide
-                ? 'w-8 h-2.5 bg-[#D4AF37]'
-                : 'w-2.5 h-2.5 bg-white/40 hover:bg-white/70'
+                ? 'w-8 h-2.5 bg-[#C5A46D]'
+                : 'w-2.5 h-2.5 bg-[#1A1816]/25 hover:bg-[#1A1816]/60'
             }`}
           />
         ))}
       </div>
-
     </div>
   );
 };

@@ -12,7 +12,9 @@ import { ContactUs } from './pages/ContactUs';
 import { ProductDetail } from './pages/ProductDetail';
 import { Cart } from './pages/Cart';
 import { Checkout } from './pages/Checkout';
+import { Blog } from './pages/Blog';
 import { CheckCircle, ArrowRight } from 'lucide-react';
+import { SparkleParticles } from './components/SparkleParticles';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<string>('home');
@@ -104,7 +106,10 @@ export default function App() {
   const totalCartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#121212] text-[#FAF8F3]">
+    <div className="min-h-screen flex flex-col bg-white text-[#1A1816] relative">
+      {/* Background Sparkle Particles (pink & gold dots) */}
+      <SparkleParticles />
+
       {/* Sticky Navbar with Cart Logo and Item Count */}
       <Navbar
         currentPage={currentPage}
@@ -118,8 +123,8 @@ export default function App() {
       {/* Floating Cart Toast Feedback */}
       {toastMessage && (
         <div className="fixed top-24 right-4 sm:right-8 z-50 animate-bounce duration-300">
-          <div className="bg-[#181818] border border-[#D4AF37] text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-xl">
-            <CheckCircle className="w-5 h-5 text-[#D4AF37]" />
+          <div className="bg-white border border-[#C5A46D] text-[#1A1816] px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-xl">
+            <CheckCircle className="w-5 h-5 text-[#B8924A]" />
             <div className="text-xs">
               <p className="font-semibold">{toastMessage}</p>
               <button
@@ -137,7 +142,7 @@ export default function App() {
       )}
 
       {/* Main Content Area */}
-      <main className="flex-grow">
+      <main className="flex-grow relative z-10">
         {currentPage === 'home' && (
           <Home
             products={PRODUCTS}
@@ -170,6 +175,8 @@ export default function App() {
             setCurrentPage={setCurrentPage}
           />
         )}
+
+        {currentPage === 'blog' && <Blog setCurrentPage={setCurrentPage} />}
 
         {currentPage === 'about-us' && <AboutUs setCurrentPage={setCurrentPage} />}
 

@@ -32,13 +32,14 @@ export const Navbar: React.FC<NavbarProps> = ({
     { name: 'Home', id: 'home' },
     { name: 'Jewellery', id: 'jewellery' },
     { name: 'Shop All', id: 'shop' },
+    { name: 'Blog', id: 'blog' },
     { name: 'About Us', id: 'about-us' },
     { name: 'Contact Us', id: 'contact-us' },
   ];
 
   return (
     <>
-      {/* Sticky Glass Navbar */}
+      {/* Sticky White Glass Navbar */}
       <header className="sticky top-0 z-40 glass-nav transition-all duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
           
@@ -47,7 +48,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => setCurrentPage('home')}
             className="flex items-center gap-3 group text-left focus:outline-none cursor-pointer"
           >
-            <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-[#D4AF37] shadow-md group-hover:scale-105 transition-transform bg-[#181818]">
+            <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-[#C5A46D] shadow-md group-hover:scale-105 transition-transform bg-white">
               <img
                 src="/public/assets/aistudio/image_7c5f93e8.png"
                 alt="Zavayaa Logo"
@@ -56,7 +57,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               />
             </div>
             <div>
-              <span className="font-serif text-2xl font-bold tracking-widest text-white block leading-tight">
+              <span className="font-serif text-2xl font-bold tracking-widest text-[#1A1816] block leading-tight">
                 ZAVAYAA
               </span>
             </div>
@@ -68,15 +69,15 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 key={link.id}
                 onClick={() => setCurrentPage(link.id)}
-                className={`transition-colors relative py-1 cursor-pointer ${
+                className={`transition-colors relative py-1 cursor-pointer whitespace-nowrap ${
                   currentPage === link.id
-                    ? 'text-[#D4AF37] font-semibold'
-                    : 'text-gray-300 hover:text-[#D4AF37]'
+                    ? 'text-[#B8924A] font-semibold'
+                    : 'text-[#3F3A34] hover:text-[#B8924A]'
                 }`}
               >
                 {link.name}
                 {currentPage === link.id && (
-                  <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#D4AF37] rounded-full" />
+                  <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#C5A46D] rounded-full" />
                 )}
               </button>
             ))}
@@ -87,15 +88,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Search Trigger */}
             <div className="relative">
               {searchOpen ? (
-                <div className="absolute right-0 top-1/2 -translate-y-1/2 flex items-center bg-[#181818] border border-[#D4AF37] rounded-full shadow-lg px-3 py-1.5 w-64 sm:w-80">
+                <div className="absolute right-0 top-1/2 -translate-y-1/2 flex items-center bg-white border border-[#C5A46D] rounded-full shadow-lg px-3 py-1.5 w-64 sm:w-80">
                   <input
                     type="text"
-                    placeholder="Search rings, necklaces..."
+                    placeholder="Try 'black earrings', 'korean chain', 'under 2000'..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     onKeyDown={handleSearchKey}
                     autoFocus
-                    className="w-full text-sm bg-transparent focus:outline-none text-white"
+                    className="w-full text-sm bg-transparent focus:outline-none text-[#1A1816] placeholder-gray-400"
                   />
                   <button
                     onClick={() => {
@@ -106,13 +107,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                         setSearchOpen(false);
                       }
                     }}
-                    className="text-[#D4AF37] hover:text-white p-1 cursor-pointer"
+                    className="text-[#B8924A] hover:text-[#1A1816] p-1 cursor-pointer"
                   >
                     <Search className="w-4 h-4" />
                   </button>
                   <button
                     onClick={() => setSearchOpen(false)}
-                    className="text-gray-400 hover:text-white ml-1 p-1 cursor-pointer"
+                    className="text-gray-400 hover:text-[#1A1816] ml-1 p-1 cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -120,7 +121,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               ) : (
                 <button
                   onClick={() => setSearchOpen(true)}
-                  className="p-2.5 rounded-full hover:bg-white/10 text-gray-200 transition-colors cursor-pointer"
+                  className="p-2.5 rounded-full hover:bg-[#FAF8F3] text-[#1A1816] transition-colors cursor-pointer"
                   title="Search products"
                 >
                   <Search className="w-5 h-5" />
@@ -128,13 +129,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               )}
             </div>
 
-            {/* Prominent Cart Logo Button (Replacing WhatsApp button) */}
+            {/* Cart Button */}
             <button
               onClick={() => setCurrentPage('cart')}
-              className={`relative flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full transition-all duration-300 shadow-md group cursor-pointer border ${
+              className={`relative flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full transition-all duration-300 shadow-sm group cursor-pointer border ${
                 currentPage === 'cart'
-                  ? 'bg-[#D4AF37] text-[#121212] border-[#D4AF37]'
-                  : 'bg-[#181818] text-[#D4AF37] border-[#D4AF37]/50 hover:bg-[#D4AF37] hover:text-[#121212]'
+                  ? 'bg-[#C5A46D] text-white border-[#C5A46D]'
+                  : 'bg-[#FAF8F3] text-[#1A1816] border-[#C5A46D]/60 hover:bg-[#C5A46D] hover:text-white'
               }`}
               title="Shopping Cart"
               aria-label="View Shopping Cart"
@@ -144,8 +145,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 {cartCount > 0 && (
                   <span className={`absolute -top-2 -right-2.5 text-[10px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center shadow-sm ${
                     currentPage === 'cart'
-                      ? 'bg-[#121212] text-[#D4AF37]'
-                      : 'bg-[#D4AF37] text-[#121212] group-hover:bg-[#121212] group-hover:text-[#D4AF37]'
+                      ? 'bg-[#1A1816] text-white'
+                      : 'bg-[#C5A46D] text-white group-hover:bg-[#1A1816]'
                   }`}>
                     {cartCount > 99 ? '99+' : cartCount}
                   </span>
@@ -164,7 +165,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2.5 rounded-full hover:bg-white/10 text-white cursor-pointer"
+              className="lg:hidden p-2.5 rounded-full hover:bg-[#FAF8F3] text-[#1A1816] cursor-pointer"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -174,7 +175,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Mobile Navigation Menu Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden absolute top-full left-0 w-full bg-[#181818] border-b border-[#D4AF37]/30 shadow-xl py-6 px-6 space-y-4">
+          <div className="lg:hidden absolute top-full left-0 w-full bg-white border-b border-[#C5A46D]/30 shadow-xl py-6 px-6 space-y-4">
             <nav className="flex flex-col space-y-3">
               {navLinks.map((link) => (
                 <button
@@ -185,21 +186,21 @@ export const Navbar: React.FC<NavbarProps> = ({
                   }}
                   className={`text-left py-2 px-3 rounded-lg text-base font-medium transition-colors cursor-pointer ${
                     currentPage === link.id
-                      ? 'bg-[#D4AF37]/20 text-[#D4AF37] font-semibold'
-                      : 'text-gray-200 hover:bg-white/5'
+                      ? 'bg-[#C5A46D]/15 text-[#B8924A] font-semibold'
+                      : 'text-[#1A1816] hover:bg-[#FAF8F3]'
                   }`}
                 >
                   {link.name}
                 </button>
               ))}
             </nav>
-            <div className="pt-4 border-t border-white/10 flex flex-col gap-3">
+            <div className="pt-4 border-t border-gray-200 flex flex-col gap-3">
               <button
                 onClick={() => {
                   setCurrentPage('cart');
                   setMobileMenuOpen(false);
                 }}
-                className="flex items-center justify-center gap-2.5 py-3 px-4 bg-[#D4AF37] text-[#121212] font-bold rounded-xl shadow-md hover:bg-white transition-colors cursor-pointer"
+                className="flex items-center justify-center gap-2.5 py-3 px-4 bg-[#C5A46D] text-white font-bold rounded-xl shadow-md hover:bg-[#1A1816] transition-colors cursor-pointer"
               >
                 <ShoppingCart className="w-5 h-5" />
                 <span>View Shopping Cart ({cartCount})</span>
